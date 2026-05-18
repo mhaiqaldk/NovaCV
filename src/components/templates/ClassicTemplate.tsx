@@ -6,7 +6,7 @@ interface Props {
 
 export default function ClassicTemplate({ data }: Props) {
   return (
-    <div style={{ fontFamily: 'Georgia, serif', color: '#333', lineHeight: 1.6, padding: '40px', backgroundColor: '#fff', width: '100%', height: '100%', overflowY: 'auto' }}>
+    <div contentEditable={true} suppressContentEditableWarning={true} style={{ fontFamily: 'Georgia, serif', color: '#333', lineHeight: 1.6, padding: '40px', backgroundColor: '#fff', width: '100%', height: '100%', overflowY: 'auto', outline: 'none' }}>
       <header style={{ borderBottom: '2px solid #333', paddingBottom: '16px', marginBottom: '24px', textAlign: 'center' }}>
         <h1 style={{ fontSize: '32px', margin: '0 0 8px 0', textTransform: 'uppercase', letterSpacing: '2px' }}>
           {data.personalDetails.name || 'Your Name'}
