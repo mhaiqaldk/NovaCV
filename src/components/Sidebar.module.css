@@ -14,7 +14,6 @@
 .logo {
   font-size: 24px;
   font-weight: 700;
-  margin-bottom: 48px;
   padding-left: 12px;
   letter-spacing: -0.5px;
 }
@@ -52,4 +51,78 @@
   margin-top: auto;
   padding-top: 24px;
   border-top: 1px solid var(--border-color);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sideLogo {
+  margin-bottom: 48px;
+}
+
+.short,
+.topBar {
+  display: none;
+}
+
+/* ---------- Phones: bottom tab bar ---------- */
+@media (max-width: 768px) {
+  .topBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    padding: 12px 16px;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .topBar .logo {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    padding-left: 0;
+  }
+
+  .sidebar {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    z-index: 40;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    border-right: none;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .sideLogo,
+  .footer,
+  .label {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+
+  .nav {
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 0;
+  }
+
+  .navItem {
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 2px;
+    font-size: 11px;
+    min-height: 52px;
+    justify-content: center;
+  }
 }

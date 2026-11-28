@@ -120,3 +120,15 @@
 .letterEditor:focus {
   outline: none;
 }
+
+@media (max-width: 768px) {
+  .splitLayout {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .inputSection {
+    width: auto;
+    padding: 20px 16px;
+  }
+}

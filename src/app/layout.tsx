@@ -6,6 +6,7 @@ import { VaultProvider } from "@/context/VaultContext";
 export const metadata: Metadata = {
   title: "NovaCV | Premium Resume Builder",
   description: "Build beautiful, ATS-friendly resumes and track your applications.",
+  appleWebApp: { title: "NovaCV" },
 };
 
 export default function RootLayout({
@@ -37,9 +38,9 @@ export default function RootLayout({
       </head>
       <body>
         <VaultProvider>
-          <div style={{ display: 'flex', minHeight: '100vh' }}>
+          <div className="app-shell">
             <Sidebar />
-            <main style={{ marginLeft: '260px', flex: 1, padding: '32px' }}>
+            <main className="app-main">
               {children}
             </main>
           </div>

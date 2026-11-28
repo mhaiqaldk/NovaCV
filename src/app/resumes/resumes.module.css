@@ -103,3 +103,49 @@
   border-radius: 4px;
   overflow: hidden;
 }
+
+.templateList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .engineLayout {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .sidebar {
+    width: auto;
+    overflow: visible;
+  }
+
+  /* Two template cards side by side */
+  .templateList {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .templateBtn {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .templatePreview {
+    height: 80px;
+  }
+
+  .actionSection {
+    padding-top: 4px;
+  }
+
+  .previewArea {
+    padding: 12px;
+  }
+
+  .paper {
+    min-height: 0;
+  }
+}

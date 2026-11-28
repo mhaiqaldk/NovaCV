@@ -25,7 +25,8 @@ export default function ResumesPage() {
       <div className={styles.engineLayout}>
         <aside className={styles.sidebar}>
           <h2 className={styles.sidebarTitle}>Templates</h2>
-          
+
+          <div className={styles.templateList}>
           <button 
             className={`${styles.templateBtn} ${selectedTemplate === 'classic' ? styles.active : ''}`}
             onClick={() => setSelectedTemplate('classic')}
@@ -54,6 +55,7 @@ export default function ResumesPage() {
             </div>
             <span>Modern Minimalist<br/><span style={{fontSize: '11px', color: 'var(--text-muted)', fontWeight: 'normal'}}>Creative / Two-Column</span></span>
           </button>
+          </div>
 
           <div className={styles.actionSection}>
             <button className="btn-primary" style={{ width: '100%' }} onClick={() => handlePrint()}>
