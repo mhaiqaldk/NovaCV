@@ -1,51 +1,106 @@
 import { NextResponse } from 'next/server';
-import { VaultData } from '@/context/VaultContext';
+import type { VaultData } from '@/context/VaultContext';
+import { LetterError, streamCoverLetter } from '@/lib/coverLetter';
+
+/**
+ * POST /api/generate
+ * Body: { jobTitle, company, jobDescription?, vaultData }
+ * Success: a plain-text stream of the letter.
+ * Error: { success: false, error, code } with a 4xx/5xx status.
+ */
+
+const LIMITS = { jobTitle: 120, company: 120, jobDescription: 6000, body: 40_000 };
+
+// Best-effort in-memory rate limit per IP (resets when the server instance restarts).
+// The real safety net is the credit limit on the OpenRouter key.
+const WINDOW_MS = 60 * 60 * 1000;
+const MAX_PER_WINDOW = 10;
+const hits = new Map<string, number[]>();
+
+function rateLimited(ip: string): boolean {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (recent.length >= MAX_PER_WINDOW) {
+    hits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear(); // keep memory bounded
+  return false;
+}
+
+function fail(status: number, code: string, error: string) {
+  return NextResponse.json({ success: false, error, code }, { status });
+}
+
+const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+const strList = (v: unknown, maxItems: number, maxLen: number) =>
+  Array.isArray(v) ? v.filter((x) => typeof x === 'string').slice(0, maxItems).map((x) => x.slice(0, maxLen)) : [];
+
+/** Keep only the fields we expect, with length caps. */
+function cleanVault(raw: unknown): VaultData {
+  const v = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
+  const p = (v.personalDetails && typeof v.personalDetails === 'object' ? v.personalDetails : {}) as Record<string, unknown>;
+  const list = (x: unknown) => (Array.isArray(x) ? x.slice(0, 10) : []) as Record<string, unknown>[];
+  return {
+    personalDetails: {
+      name: str(p.name, 100),
+      email: str(p.email, 120),
+      phone: '', // not needed for the letter, never sent to the AI
+      linkedin: str(p.linkedin, 200),
+    },
+    experience: list(v.experience).map((e, i) => ({
+      id: String(i),
+      company: str(e?.company, 120),
+      role: str(e?.role, 120),
+      startDate: str(e?.startDate, 40),
+      endDate: str(e?.endDate, 40),
+      description: str(e?.description, 1200),
+    })),
+    education: list(v.education).map((e, i) => ({
+      id: String(i),
+      institution: str(e?.institution, 160),
+      degree: str(e?.degree, 160),
+      year: str(e?.year, 40),
+    })),
+    skills: strList(v.skills, 40, 60),
+  };
+}
 
 export async function POST(request: Request) {
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'local';
+  if (rateLimited(ip)) {
+    return fail(429, 'RATE_LIMITED', 'You have made a lot of letters this hour. Please try again later.');
+  }
+
+  const text = await request.text().catch(() => '');
+  if (text.length > LIMITS.body) return fail(413, 'TOO_LARGE', 'That is too much text. Shorten the job description.');
+
+  let body: Record<string, unknown>;
   try {
-    const body = await request.json();
-    const { jobTitle, company, jobDescription, vaultData } = body as {
-      jobTitle: string;
-      company: string;
-      jobDescription: string;
-      vaultData: VaultData;
-    };
+    body = JSON.parse(text);
+  } catch {
+    return fail(400, 'BAD_REQUEST', 'Invalid request.');
+  }
 
-    // TODO: Integrate real LLM API (OpenAI/Gemini) here.
-    // Example:
-    // const response = await openai.createCompletion({
-    //   prompt: `Write a cover letter for ${jobTitle} at ${company} using this data: ${JSON.stringify(vaultData)}...`,
-    // });
+  const jobTitle = str(body.jobTitle, LIMITS.jobTitle);
+  const company = str(body.company, LIMITS.company);
+  const jobDescription = str(body.jobDescription, LIMITS.jobDescription);
+  if (!jobTitle || !company) return fail(400, 'MISSING_FIELDS', 'Please enter a job title and company.');
 
-    // --- MOCK AI DELAY ---
-    // Simulate a 3-second network call to an LLM
-    await new Promise((resolve) => setTimeout(resolve, 3000));
-
-    // --- MOCK AI GENERATION ---
-    const userName = vaultData?.personalDetails?.name || '[Your Name]';
-    const email = vaultData?.personalDetails?.email || '[Your Email]';
-    const topSkill = vaultData?.skills?.[0] || 'problem-solving';
-    const recentJob = vaultData?.experience?.[0]?.company || 'my previous role';
-
-    const generatedLetter = `Dear Hiring Manager at ${company || '[Company Name]'},
-
-I am writing to express my strong interest in the ${jobTitle || '[Job Title]'} position. With my background in ${topSkill} and my proven track record of delivering results at ${recentJob}, I am confident that I would be a valuable addition to your team.
-
-Throughout my career, I have consistently demonstrated a passion for excellence and a commitment to continuous learning. My professional experiences, as detailed in my resume, align perfectly with the requirements outlined in the job description for this role.
-
-I am particularly drawn to ${company || '[Company]'} because of your innovative approach and dedication to industry leadership. I am eager to bring my expertise to your organization and contribute to your ongoing success.
-
-Thank you for considering my application. I look forward to the possibility of discussing how my skills and experiences align with the needs of your team.
-
-Sincerely,
-
-${userName}
-${email}
-`;
-
-    return NextResponse.json({ letter: generatedLetter });
+  try {
+    const stream = await streamCoverLetter({ jobTitle, company, jobDescription, vault: cleanVault(body.vaultData) });
+    return new Response(stream, {
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Content-Type-Options': 'nosniff',
+      },
+    });
   } catch (error) {
-    console.error('Error generating letter:', error);
-    return NextResponse.json({ error: 'Failed to generate letter' }, { status: 500 });
+    if (error instanceof LetterError) return fail(error.status, error.code, error.message);
+    console.error('[api/generate] unexpected error', error);
+    return fail(500, 'INTERNAL_ERROR', 'Something went wrong. Please try again.');
   }
 }
