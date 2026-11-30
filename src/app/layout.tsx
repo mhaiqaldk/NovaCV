@@ -6,7 +6,7 @@ import { VaultProvider } from "@/context/VaultContext";
 export const metadata: Metadata = {
   title: "NovaCV | Premium Resume Builder",
   description: "Build beautiful, ATS-friendly resumes and track your applications.",
-  appleWebApp: { title: "NovaCV" },
+  appleWebApp: { title: "NovaCV", capable: true },
 };
 
 export default function RootLayout({
