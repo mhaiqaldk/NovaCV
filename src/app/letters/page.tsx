@@ -118,7 +118,7 @@ export default function LettersPage() {
   return (
     <div className={styles.container}>
       <header className={styles.header}>
-        <h1 className={styles.title}>AI Cover Letter <span className="gradient-text">Magic</span></h1>
+        <h1 className={styles.title}>Cover letters, <span className="gradient-text">written for the role</span></h1>
         <p className={styles.subtitle}>Enter the job details below, and our AI will craft a personalized letter using your Master Vault data.</p>
       </header>
 
@@ -191,7 +191,7 @@ export default function LettersPage() {
               style={{ width: '100%', marginTop: '16px', opacity: canGenerate ? 1 : 0.7 }}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-              {generatedLetter ? 'Write another version' : 'Generate Magic Letter'}
+              {generatedLetter ? 'Write another version' : 'Write my letter'}
             </button>
           )}
         </div>

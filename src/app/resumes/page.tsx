@@ -18,7 +18,7 @@ export default function ResumesPage() {
   return (
     <div className={styles.container}>
       <header className={styles.header}>
-        <h1 className={styles.title}>Resume Engine</h1>
+        <h1 className={styles.title}>Pick a <span className="gradient-text">template</span></h1>
         <p className={styles.subtitle}>Choose an industry-standard template to instantly generate a resume from your Master Vault.</p>
       </header>
 

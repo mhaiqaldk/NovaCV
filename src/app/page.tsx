@@ -1,105 +1,118 @@
 'use client';
 
-import styles from "./page.module.css";
-import StatCard from "@/components/StatCard";
+import Link from 'next/link';
+import styles from './page.module.css';
 import { useVault } from '@/context/VaultContext';
-import { useRouter } from 'next/navigation';
 
 export default function Home() {
   const { data } = useVault();
-  const router = useRouter();
 
-  // Calculate completeness
-  let score = 0;
-  if (data.personalDetails.name) score += 25;
-  if (data.experience.length > 0) score += 35;
-  if (data.education.length > 0) score += 25;
-  if (data.skills.length > 0) score += 15;
+  // Real progress, read from the Vault on this device
+  const sections = [
+    !!data.personalDetails.name,
+    data.experience.length > 0,
+    data.education.length > 0,
+    data.skills.length > 0,
+  ];
+  const filled = sections.filter(Boolean).length;
+  const vaultReady = filled === 4;
+  const hasSomething = filled > 0;
 
-  const completeness = score;
-  const activeResumesCount = (data.experience.length > 0 || data.education.length > 0) ? 2 : 0; // We have 2 templates
-  const userName = data.personalDetails.name ? data.personalDetails.name.split(' ')[0] : 'Guest';
+  const name = data.personalDetails.name || 'Your Name';
+  const role = data.experience[0]?.role || 'The job you want next';
+
+  const steps = [
+    {
+      n: '01',
+      title: 'Fill your vault',
+      text: 'Your details, jobs, studies and skills, saved once on this device.',
+      status: vaultReady ? 'Done' : `${filled} of 4 sections`,
+      done: vaultReady,
+      href: '/vault',
+    },
+    {
+      n: '02',
+      title: 'Pick a template',
+      text: 'Two clean layouts that read well for people and hiring software.',
+      status: hasSomething ? 'Ready to export' : 'Needs your vault',
+      done: false,
+      href: '/resumes',
+    },
+    {
+      n: '03',
+      title: 'Write a cover letter',
+      text: 'Tell it the job. The AI writes a first draft from your vault.',
+      status: hasSomething ? 'Ready' : 'Try a sample profile',
+      done: false,
+      href: '/letters',
+    },
+  ];
 
   return (
     <div className={styles.container}>
-      <header className={styles.header}>
-        <div>
-          <h1 className={styles.greeting}>Welcome back, {userName} 👋</h1>
-          <p className={styles.subtitle}>Here is what's happening with your job search today.</p>
+      <section className={styles.hero}>
+        <div className={styles.heroText}>
+          <p className={styles.kicker}>Resume &amp; letter atelier</p>
+          <h1 className={styles.headline}>
+            Your CV, <em>cut to fit</em> every job.
+          </h1>
+          <p className={styles.lede}>
+            Keep your work history in one vault. NovaCV turns it into a clean CV and a cover letter written for each role.
+          </p>
+          <div className={styles.actions}>
+            <Link href={vaultReady ? '/resumes' : '/vault'} className="btn-primary">
+              {vaultReady ? 'Make my CV' : 'Start with your vault'}
+            </Link>
+            <Link href="/letters" className="btn-secondary">Try a cover letter</Link>
+          </div>
         </div>
-        <div className={styles.actions}>
-          <button className="btn-secondary" onClick={() => alert('LinkedIn Import coming soon!')}>Import from LinkedIn</button>
-          <button className="btn-primary" onClick={() => router.push('/resumes')}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            Create New CV
-          </button>
-        </div>
-      </header>
 
-      <div className={styles.statsGrid}>
-        <StatCard 
-          title="Profile Completeness" 
-          value={`${completeness}%`} 
-          subtitle={completeness === 100 ? "Your profile is fully complete!" : "Add more vault data to reach 100%"} 
-          progress={completeness}
-          icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>}
-        />
-        <StatCard 
-          title="Active Resumes" 
-          value={activeResumesCount.toString()} 
-          subtitle="Available templates ready to export" 
-          icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>}
-        />
-        <StatCard 
-          title="Profile Views" 
-          value="0" 
-          subtitle="Via your Public Link in the last 7 days" 
-          icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>}
-        />
-      </div>
+        {/* Hero object: a CV on top of a cover letter, clipped together */}
+        <div className={styles.stack} aria-hidden="true">
+          <div className={`${styles.sheet} ${styles.letter}`}>
+            <span className={styles.letterDate}>Dear hiring team,</span>
+            <span className={styles.line} style={{ width: '92%' }} />
+            <span className={styles.line} style={{ width: '86%' }} />
+            <span className={styles.line} style={{ width: '90%' }} />
+            <span className={styles.line} style={{ width: '60%' }} />
+            <span className={styles.signoff}>Kind regards</span>
+          </div>
+          <div className={`${styles.sheet} ${styles.cv}`}>
+            <div className={styles.cvHead}>
+              <strong>{name}</strong>
+              <span>{role}</span>
+            </div>
+            <span className={styles.cvRule} />
+            <span className={styles.cvLabel}>Experience</span>
+            <span className={styles.line} style={{ width: '94%' }} />
+            <span className={styles.line} style={{ width: '82%' }} />
+            <span className={styles.line} style={{ width: '88%' }} />
+            <span className={styles.cvLabel}>Education</span>
+            <span className={styles.line} style={{ width: '70%' }} />
+            <span className={styles.cvLabel}>Skills</span>
+            <div className={styles.chips}>
+              <span /><span /><span /><span />
+            </div>
+          </div>
+          <div className={styles.clip} />
+        </div>
+      </section>
 
-      <div className={styles.recentSection}>
-        <div className={styles.sectionHeader}>
-          <h2>Recent Resumes</h2>
-          <button className="btn-secondary" style={{ padding: '6px 12px', fontSize: '14px' }} onClick={() => router.push('/resumes')}>View All</button>
-        </div>
-        
-        <div className={styles.resumeGrid}>
-          <div className={`glass-panel ${styles.resumeCard}`} onClick={() => router.push('/resumes')} style={{ cursor: 'pointer' }}>
-            <div className={styles.resumePreview}>
-              <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <div style={{ width: '80%', height: '8px', background: 'var(--border-color)', borderRadius: '4px' }}></div>
-                <div style={{ width: '60%', height: '4px', background: 'var(--border-color)', borderRadius: '2px' }}></div>
-                <div style={{ width: '100%', height: '4px', background: 'var(--border-color)', borderRadius: '2px', marginTop: '12px' }}></div>
-                <div style={{ width: '100%', height: '4px', background: 'var(--border-color)', borderRadius: '2px' }}></div>
-              </div>
-            </div>
-            <div className={styles.resumeInfo}>
-              <h4>The McKinsey Standard</h4>
-              <p>Generated dynamically</p>
-            </div>
-          </div>
-          <div className={`glass-panel ${styles.resumeCard}`} onClick={() => router.push('/resumes')} style={{ cursor: 'pointer' }}>
-            <div className={styles.resumePreview}>
-              <div style={{ display: 'flex', height: '100%' }}>
-                <div style={{ width: '30%', height: '100%', background: 'var(--accent-color)' }}></div>
-                <div style={{ width: '70%', height: '100%', padding: '12px' }}>
-                  <div style={{ width: '80%', height: '4px', background: 'var(--border-color)', borderRadius: '2px', marginBottom: '8px' }}></div>
-                  <div style={{ width: '100%', height: '4px', background: 'var(--border-color)', borderRadius: '2px' }}></div>
-                </div>
-              </div>
-            </div>
-            <div className={styles.resumeInfo}>
-              <h4>Modern Minimalist</h4>
-              <p>Generated dynamically</p>
-            </div>
-          </div>
-          <div className={`glass-panel ${styles.resumeCard} ${styles.newCard}`} onClick={() => router.push('/resumes')} style={{ cursor: 'pointer' }}>
-             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-             <span>Start from scratch</span>
-          </div>
-        </div>
-      </div>
+      <section className={styles.steps} aria-label="How it works">
+        {steps.map((s) => (
+          <Link key={s.n} href={s.href} className={`glass-panel ${styles.step}`}>
+            <span className={styles.stepNum}>{s.n}</span>
+            <h2 className={styles.stepTitle}>{s.title}</h2>
+            <p className={styles.stepText}>{s.text}</p>
+            <span className={`${styles.stepStatus} ${s.done ? styles.stepDone : ''}`}>
+              {s.done && (
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              )}
+              {s.status}
+            </span>
+          </Link>
+        ))}
+      </section>
     </div>
   );
 }

@@ -1,66 +1,99 @@
+/* The navy pinstripe "jacket": same in light and dark theme */
 .sidebar {
   width: 260px;
-  background-color: var(--bg-secondary);
-  border-right: 1px solid var(--border-color);
   height: 100vh;
   position: fixed;
   top: 0;
   left: 0;
   display: flex;
   flex-direction: column;
-  padding: 24px 16px;
+  padding: 28px 16px 20px;
+  color: var(--cream);
+  background-color: var(--navy);
+  background-image: var(--pinstripe), linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+  box-shadow: 1px 0 0 rgba(0, 0, 0, 0.25), 8px 0 30px -12px rgba(13, 23, 48, 0.5);
+  z-index: 40;
+}
+
+/* Brass stitching along the edge */
+.sidebar::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  right: 7px;
+  border-right: 1px dashed rgba(220, 189, 122, 0.35);
+  pointer-events: none;
 }
 
 .logo {
-  font-size: 24px;
-  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   padding-left: 12px;
-  letter-spacing: -0.5px;
+  color: var(--cream);
+}
+
+.logo em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--brass-light);
+}
+
+.sideLogo {
+  margin-bottom: 40px;
 }
 
 .nav {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
   flex: 1;
 }
 
 .navItem {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px;
+  padding: 11px 12px;
   border-radius: var(--radius-md);
-  color: var(--text-secondary);
+  color: rgba(246, 240, 228, 0.66);
   font-weight: 500;
   font-size: 15px;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .navItem:hover {
-  background-color: rgba(255, 255, 255, 0.05);
-  color: var(--text-primary);
+  background-color: rgba(246, 240, 228, 0.06);
+  color: var(--cream);
 }
 
 .navItem.active {
-  background-color: rgba(59, 130, 246, 0.1);
-  color: var(--accent-color);
+  background-color: rgba(220, 189, 122, 0.12);
+  color: var(--brass-light);
+}
+
+/* A brass bar marks the page you're on */
+.navItem.active::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--brass);
 }
 
 .footer {
   margin-top: auto;
-  padding-top: 24px;
-  border-top: 1px solid var(--border-color);
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.sideLogo {
-  margin-bottom: 48px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(246, 240, 228, 0.1);
 }
 
 .short,
@@ -68,7 +101,7 @@
   display: none;
 }
 
-/* ---------- Phones: bottom tab bar ---------- */
+/* ---------- Phones: navy top bar + bottom tab bar ---------- */
 @media (max-width: 768px) {
   .topBar {
     display: flex;
@@ -77,15 +110,16 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    padding: 12px 16px;
-    background-color: var(--bg-secondary);
-    border-bottom: 1px solid var(--border-color);
+    padding: 10px 16px;
+    padding-top: calc(10px + env(safe-area-inset-top));
+    color: var(--cream);
+    background-color: var(--navy);
+    background-image: var(--pinstripe);
+    box-shadow: 0 6px 18px -10px rgba(13, 23, 48, 0.6);
   }
 
   .topBar .logo {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
+    font-size: 22px;
     padding-left: 0;
   }
 
@@ -94,10 +128,17 @@
     bottom: 0;
     width: 100%;
     height: auto;
-    z-index: 40;
     padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 24px -12px rgba(13, 23, 48, 0.55);
+  }
+
+  .sidebar::after {
+    top: 4px;
+    bottom: auto;
+    left: 12px;
+    right: 12px;
     border-right: none;
-    border-top: 1px solid var(--border-color);
+    border-top: 1px dashed rgba(220, 189, 122, 0.3);
   }
 
   .sideLogo,
@@ -124,5 +165,19 @@
     font-size: 11px;
     min-height: 52px;
     justify-content: center;
+  }
+
+  .navItem.active {
+    background-color: transparent;
+  }
+
+  .navItem.active::before {
+    left: 30%;
+    right: 30%;
+    top: 0;
+    bottom: auto;
+    width: auto;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
   }
 }

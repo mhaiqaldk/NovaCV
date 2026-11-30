@@ -11,8 +11,9 @@
 }
 
 .title {
-  font-size: 32px;
-  font-weight: 700;
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 600;
+  line-height: 1.1;
   margin-bottom: 8px;
 }
 
@@ -51,7 +52,7 @@
 }
 
 .tabBtn.active {
-  background-color: rgba(59, 130, 246, 0.1);
+  background-color: var(--accent-soft);
   color: var(--accent-color);
   font-weight: 600;
 }
@@ -111,7 +112,7 @@
 
 .removeSkill:hover {
   color: var(--danger);
-  background-color: rgba(239, 68, 68, 0.1);
+  background-color: rgba(180, 65, 47, 0.08);
 }
 
 .inlineForm {
@@ -186,7 +187,7 @@
 }
 
 .removeBtn:hover {
-  background-color: rgba(239, 68, 68, 0.1);
+  background-color: rgba(180, 65, 47, 0.08);
 }
 
 @media (max-width: 768px) {

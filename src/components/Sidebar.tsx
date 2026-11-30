@@ -27,17 +27,11 @@ function Logo() {
   return (
     <div className={styles.logo}>
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="novaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="var(--accent-secondary)" />
-              <stop offset="100%" stopColor="var(--accent-color)" />
-            </linearGradient>
-          </defs>
-          <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="url(#novaGrad)" />
-          <path d="M2 17L12 22L22 17" stroke="url(#novaGrad)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M2 12L12 17L22 12" stroke="url(#novaGrad)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#d4b06a" />
+          <path d="M2 17L12 22L22 17" stroke="#d4b06a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M2 12L12 17L22 12" stroke="#d4b06a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-      <span><span className="gradient-text">Nova</span>CV</span>
+      <span><em>Nova</em>CV</span>
     </div>
   );
 }

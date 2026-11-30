@@ -73,7 +73,7 @@ export default function VaultPage() {
   return (
     <div className={styles.container}>
       <header className={styles.header}>
-        <h1 className={styles.title}>Master Vault</h1>
+        <h1 className={styles.title}>Your <span className="gradient-text">vault</span></h1>
         <p className={styles.subtitle}>Store all your professional history here. The AI will pull from this when generating resumes.</p>
       </header>
 
