@@ -1,13 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap');
-
 /*
   NovaCV look: "tailored suit".
   Navy pinstripe (the jacket) holds the navigation, cream paper (the shirt)
   holds the work, and brass (the buttons) marks the one main action.
 */
 :root {
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  /* Loaded by next/font in src/lib/fonts.ts */
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
 
   /* Fixed brand colours */
   --navy: #14213d;

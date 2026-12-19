@@ -178,6 +178,10 @@ export default function LettersPage() {
             />
           </div>
 
+          <p className={styles.privacyNote}>
+            Your name, email, LinkedIn and work history are sent to an outside AI service, which may keep them. Your phone number isn&apos;t.
+          </p>
+
           {isGenerating ? (
             <button type="button" className="btn-secondary" onClick={stop} style={{ width: '100%', marginTop: '16px' }}>
               Stop writing
@@ -224,6 +228,7 @@ export default function LettersPage() {
                   {copied ? 'Copied!' : 'Copy to Clipboard'}
                 </button>
               </div>
+              <p className={styles.factCheck}>AI can get things wrong. Check every fact before you send this.</p>
               <textarea
                 className={styles.letterEditor}
                 value={generatedLetter}

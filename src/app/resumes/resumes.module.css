@@ -91,16 +91,31 @@
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-color);
   padding: 32px;
+  min-width: 0;
   overflow-y: auto;
+}
+
+.fit {
   display: flex;
   justify-content: center;
-  align-items: flex-start;
+}
+
+.sampleNote {
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.sampleNote a {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .paper {
-  width: 100%;
-  max-width: 800px;
-  min-height: 1056px; /* 8.5x11 ratio */
+  width: 794px; /* A4 at 96dpi; keep in step with PAGE_WIDTH in page.tsx */
+  min-height: 1056px;
   background-color: #fff;
   box-shadow: var(--shadow-md);
   border-radius: 4px;
@@ -114,6 +129,10 @@
 }
 
 @media (max-width: 768px) {
+  .container {
+    height: auto;
+  }
+
   .engineLayout {
     flex-direction: column;
     gap: 20px;
@@ -147,9 +166,14 @@
   .previewArea {
     padding: 12px;
   }
+}
 
+/* On paper the CV fills the sheet, with no screen shadow or rounded corners */
+@media print {
   .paper {
-    min-height: 0;
+    width: 100%;
+    box-shadow: none;
+    border-radius: 0;
   }
 }
 

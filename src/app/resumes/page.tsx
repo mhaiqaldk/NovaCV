@@ -1,19 +1,37 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useVault } from '@/context/VaultContext';
 import styles from './resumes.module.css';
 import ClassicTemplate from '@/components/templates/ClassicTemplate';
 import ModernTemplate from '@/components/templates/ModernTemplate';
 import { useReactToPrint } from 'react-to-print';
+import { cvContent, isVaultBlank } from '@/lib/cvContent';
+import { inter } from '@/lib/fonts';
 
 type TemplateType = 'classic' | 'modern';
+
+/** The preview is a real A4-wide page (794px), shrunk to fit the screen. */
+const PAGE_WIDTH = 794;
 
 export default function ResumesPage() {
   const { data } = useVault();
   const [selectedTemplate, setSelectedTemplate] = useState<TemplateType>('classic');
   const contentRef = useRef<HTMLDivElement>(null);
   const handlePrint = useReactToPrint({ contentRef });
+  const cv = cvContent(data);
+
+  // How much to shrink the page. It goes on a wrapper outside contentRef, so the PDF stays full size.
+  const fitRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const box = fitRef.current;
+    if (!box) return;
+    const observer = new ResizeObserver(([entry]) => setScale(Math.min(1, entry.contentRect.width / PAGE_WIDTH)));
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className={styles.container}>
@@ -66,9 +84,19 @@ export default function ResumesPage() {
         </aside>
 
         <main className={styles.previewArea}>
-          <div className={styles.paper} ref={contentRef}>
-            {selectedTemplate === 'classic' && <ClassicTemplate data={data} />}
-            {selectedTemplate === 'modern' && <ModernTemplate data={data} />}
+          {isVaultBlank(data) && (
+            <p className={styles.sampleNote}>
+              This is sample text. <Link href="/vault">Fill your vault</Link> to see your own CV.
+            </p>
+          )}
+          <div className={styles.fit} ref={fitRef}>
+            <div style={{ zoom: scale }}>
+              {/* The print copy lives outside <html>'s classes, so the CV font is set here too */}
+              <div className={`${styles.paper} ${inter.variable}`} ref={contentRef}>
+                {selectedTemplate === 'classic' && <ClassicTemplate data={cv} />}
+                {selectedTemplate === 'modern' && <ModernTemplate data={cv} />}
+              </div>
+            </div>
           </div>
         </main>
       </div>
