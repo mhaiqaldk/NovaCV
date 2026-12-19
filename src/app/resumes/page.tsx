@@ -64,7 +64,7 @@ export default function ResumesPage() {
             onClick={() => setSelectedTemplate('modern')}
           >
             <div className={styles.templatePreview} style={{ display: 'flex', gap: '4px' }}>
-              <div style={{ width: '30%', height: '100%', backgroundColor: 'var(--accent-color)' }}></div>
+              <div style={{ width: '30%', height: '100%', backgroundColor: 'var(--navy)' }}></div>
               <div style={{ width: '70%', height: '100%', paddingTop: '8px' }}>
                 <div style={{ width: '60%', height: '4px', backgroundColor: '#e5e7eb', marginBottom: '8px' }}></div>
                 <div style={{ width: '100%', height: '4px', backgroundColor: '#e5e7eb', marginBottom: '4px' }}></div>
