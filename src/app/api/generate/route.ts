@@ -79,7 +79,9 @@ export async function POST(request: Request) {
 
   let body: Record<string, unknown>;
   try {
-    body = JSON.parse(text);
+    const parsed: unknown = JSON.parse(text);
+    if (!parsed || typeof parsed !== 'object') throw new Error('not an object');
+    body = parsed as Record<string, unknown>;
   } catch {
     return fail(400, 'BAD_REQUEST', 'Invalid request.');
   }

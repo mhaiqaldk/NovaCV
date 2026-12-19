@@ -202,14 +202,27 @@
     flex-direction: row;
     width: auto;
     overflow-x: auto;
-    gap: 6px;
+    gap: 4px;
     scrollbar-width: none;
   }
 
   .tabBtn {
-    flex-shrink: 0;
-    padding: 10px 14px;
+    flex: 1 0 auto;
+    min-height: 44px;
+    padding: 10px 8px;
     font-size: 14px;
+    text-align: center;
+  }
+
+  .removeBtn,
+  .removeSkill {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .skillTag {
+    padding: 0 0 0 12px;
+    gap: 0;
   }
 
   .tabContent {

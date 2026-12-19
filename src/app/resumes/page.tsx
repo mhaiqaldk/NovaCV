@@ -37,7 +37,7 @@ export default function ResumesPage() {
     <div className={styles.container}>
       <header className={styles.header}>
         <h1 className={styles.title}>Pick a <span className="gradient-text">template</span></h1>
-        <p className={styles.subtitle}>Choose an industry-standard template to instantly generate a resume from your Master Vault.</p>
+        <p className={styles.subtitle}>Your vault, laid out as a CV. Tap the text to edit it before you export.</p>
       </header>
 
       <div className={styles.engineLayout}>
@@ -56,7 +56,7 @@ export default function ResumesPage() {
               <div style={{ width: '100%', height: '4px', backgroundColor: '#e5e7eb', marginBottom: '4px' }}></div>
               <div style={{ width: '80%', height: '4px', backgroundColor: '#e5e7eb' }}></div>
             </div>
-            <span>The McKinsey Standard<br/><span style={{fontSize: '11px', color: 'var(--text-muted)', fontWeight: 'normal'}}>Classic / ATS-Friendly</span></span>
+            <span>Classic<br/><span style={{fontSize: '11px', color: 'var(--text-muted)', fontWeight: 'normal'}}>One column</span></span>
           </button>
 
           <button 
@@ -71,7 +71,7 @@ export default function ResumesPage() {
                 <div style={{ width: '80%', height: '4px', backgroundColor: '#e5e7eb' }}></div>
               </div>
             </div>
-            <span>Modern Minimalist<br/><span style={{fontSize: '11px', color: 'var(--text-muted)', fontWeight: 'normal'}}>Creative / Two-Column</span></span>
+            <span>Modern Minimalist<br/><span style={{fontSize: '11px', color: 'var(--text-muted)', fontWeight: 'normal'}}>Two columns</span></span>
           </button>
           </div>
 

@@ -14,7 +14,7 @@ export default function ModernTemplate({ data }: Props) {
   const contact = [['Email', email], ['Phone', phone], ['LinkedIn', linkedin]].filter(([, value]) => value.trim());
 
   return (
-    <div contentEditable={true} suppressContentEditableWarning={true} style={{ fontFamily: 'var(--font-inter, sans-serif), sans-serif', color: '#1f2937', padding: '40px', backgroundColor: '#faf5ff', width: '100%', height: '100%', overflowY: 'auto', outline: 'none', overflowWrap: 'anywhere' }}>
+    <div contentEditable={true} suppressContentEditableWarning={true} style={{ fontFamily: 'var(--font-inter, sans-serif), sans-serif', color: '#1f2937', padding: '40px', backgroundColor: '#faf5ff', width: '100%', outline: 'none', overflowWrap: 'anywhere', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone' }}>
       <div style={{ display: 'flex', gap: '32px' }}>
         {/* Left Sidebar */}
         <div style={{ width: '30%', flexShrink: 0, backgroundColor: '#000f08', color: '#fff', padding: '32px 20px', borderRadius: '16px' }}>
@@ -49,12 +49,12 @@ export default function ModernTemplate({ data }: Props) {
             <section style={{ marginBottom: '32px' }}>
               <h2 style={sectionTitle}>{sectionDash}Experience</h2>
               {data.experience.map((exp, idx) => (
-                <div key={idx} style={{ marginBottom: '24px' }}>
+                <div key={idx} style={{ breakInside: 'avoid', marginBottom: '24px' }}>
                   <h3 style={{ fontSize: '16px', fontWeight: 600, margin: '0 0 4px 0' }}>{exp.role}</h3>
                   <div style={{ fontSize: '14px', color: '#FB3640', marginBottom: '8px', fontWeight: 500 }}>
                     {joinFilled([exp.company, joinFilled([exp.startDate, exp.endDate], ' - ')], ' | ')}
                   </div>
-                  <p style={{ margin: 0, fontSize: '14px', lineHeight: 1.6 }}>{exp.description}</p>
+                  <p style={{ margin: 0, fontSize: '14px', lineHeight: 1.6, whiteSpace: 'pre-line' }}>{exp.description}</p>
                 </div>
               ))}
             </section>
@@ -64,7 +64,7 @@ export default function ModernTemplate({ data }: Props) {
             <section>
               <h2 style={sectionTitle}>{sectionDash}Education</h2>
               {data.education.map((edu, idx) => (
-                <div key={idx} style={{ marginBottom: '16px' }}>
+                <div key={idx} style={{ breakInside: 'avoid', marginBottom: '16px' }}>
                   <h3 style={{ fontSize: '16px', fontWeight: 600, margin: '0 0 4px 0' }}>{edu.degree}</h3>
                   <div style={{ fontSize: '14px', color: '#6b7280' }}>{joinFilled([edu.institution, edu.year], ' | ')}</div>
                 </div>

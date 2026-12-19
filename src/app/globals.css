@@ -26,11 +26,11 @@
 
   --text-primary: #14213d;
   --text-secondary: #4a5068;
-  --text-muted: #6f7284;
+  --text-muted: #5c5f73;
 
-  --accent-color: #8f6b2a;      /* brass dark enough to read as text on cream */
+  --accent-color: #7d5c20;      /* brass dark enough to read as text on cream */
   --accent-secondary: #c29a4b;
-  --accent-hover: #7a5a20;
+  --accent-hover: #654a18;
   --accent-glow: rgba(194, 154, 75, 0.35);
   --accent-soft: rgba(194, 154, 75, 0.14);
   --on-accent: #14213d;
@@ -315,6 +315,12 @@ input, textarea {
 }
 
 @media (max-width: 768px) {
+  /* Finger-sized buttons */
+  .btn-primary,
+  .btn-secondary {
+    min-height: 44px;
+  }
+
   .app-shell {
     flex-direction: column;
   }

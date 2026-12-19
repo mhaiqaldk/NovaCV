@@ -5,8 +5,8 @@ import { VaultProvider } from "@/context/VaultContext";
 import { fraunces, inter } from "@/lib/fonts";
 
 export const metadata: Metadata = {
-  title: "NovaCV | Premium Resume Builder",
-  description: "Build beautiful, ATS-friendly resumes and track your applications.",
+  title: "NovaCV | CV and cover letter builder",
+  description: "Keep your work history in one place and turn it into a clean CV and cover letters.",
   appleWebApp: { title: "NovaCV", capable: true },
 };
 

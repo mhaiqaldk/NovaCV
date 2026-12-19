@@ -74,12 +74,12 @@ export default function VaultPage() {
     <div className={styles.container}>
       <header className={styles.header}>
         <h1 className={styles.title}>Your <span className="gradient-text">vault</span></h1>
-        <p className={styles.subtitle}>Store all your professional history here. The AI will pull from this when generating resumes.</p>
+        <p className={styles.subtitle}>Your CV and cover letters are built from what you save here.</p>
       </header>
 
       <div className={styles.vaultInterface}>
         <aside className={styles.tabNav}>
-          <button className={`${styles.tabBtn} ${activeTab === 'personal' ? styles.active : ''}`} onClick={() => setActiveTab('personal')}>Personal Details</button>
+          <button className={`${styles.tabBtn} ${activeTab === 'personal' ? styles.active : ''}`} onClick={() => setActiveTab('personal')}>Personal</button>
           <button className={`${styles.tabBtn} ${activeTab === 'experience' ? styles.active : ''}`} onClick={() => setActiveTab('experience')}>Experience</button>
           <button className={`${styles.tabBtn} ${activeTab === 'education' ? styles.active : ''}`} onClick={() => setActiveTab('education')}>Education</button>
           <button className={`${styles.tabBtn} ${activeTab === 'skills' ? styles.active : ''}`} onClick={() => setActiveTab('skills')}>Skills</button>
@@ -91,20 +91,20 @@ export default function VaultPage() {
               <h2>Personal Details</h2>
               <div className={styles.formGrid}>
                 <div className="input-group">
-                  <label className="input-label">Full Name</label>
-                  <input type="text" name="name" value={data.personalDetails.name} onChange={handlePersonalChange} className="input-field" placeholder="e.g. John Doe" />
+                  <label className="input-label" htmlFor="vault-full-name">Full Name</label>
+                  <input id="vault-full-name" type="text" name="name" value={data.personalDetails.name} onChange={handlePersonalChange} className="input-field" placeholder="e.g. John Doe" />
                 </div>
                 <div className="input-group">
-                  <label className="input-label">Email Address</label>
-                  <input type="email" name="email" value={data.personalDetails.email} onChange={handlePersonalChange} className="input-field" placeholder="e.g. john@example.com" />
+                  <label className="input-label" htmlFor="vault-email-address">Email Address</label>
+                  <input id="vault-email-address" type="email" name="email" value={data.personalDetails.email} onChange={handlePersonalChange} className="input-field" placeholder="e.g. john@example.com" />
                 </div>
                 <div className="input-group">
-                  <label className="input-label">Phone Number</label>
-                  <input type="tel" name="phone" value={data.personalDetails.phone} onChange={handlePersonalChange} className="input-field" placeholder="e.g. +1 234 567 890" />
+                  <label className="input-label" htmlFor="vault-phone-number">Phone Number</label>
+                  <input id="vault-phone-number" type="tel" name="phone" value={data.personalDetails.phone} onChange={handlePersonalChange} className="input-field" placeholder="e.g. +1 234 567 890" />
                 </div>
                 <div className="input-group">
-                  <label className="input-label">LinkedIn URL</label>
-                  <input type="url" name="linkedin" value={data.personalDetails.linkedin} onChange={handlePersonalChange} className="input-field" placeholder="e.g. linkedin.com/in/johndoe" />
+                  <label className="input-label" htmlFor="vault-linkedin-url">LinkedIn URL</label>
+                  <input id="vault-linkedin-url" type="url" name="linkedin" value={data.personalDetails.linkedin} onChange={handlePersonalChange} className="input-field" placeholder="e.g. linkedin.com/in/johndoe" />
                 </div>
               </div>
             </div>
@@ -121,25 +121,25 @@ export default function VaultPage() {
                 <div className={styles.inlineForm}>
                   <div className={styles.formGrid}>
                     <div className="input-group">
-                      <label className="input-label">Job Title</label>
-                      <input type="text" className="input-field" placeholder="e.g. Senior Developer" value={newExp.role} onChange={(e) => setNewExp({...newExp, role: e.target.value})} />
+                      <label className="input-label" htmlFor="vault-job-title">Job Title</label>
+                      <input id="vault-job-title" type="text" className="input-field" placeholder="e.g. Senior Developer" value={newExp.role} onChange={(e) => setNewExp({...newExp, role: e.target.value})} />
                     </div>
                     <div className="input-group">
-                      <label className="input-label">Company</label>
-                      <input type="text" className="input-field" placeholder="e.g. Tech Corp" value={newExp.company} onChange={(e) => setNewExp({...newExp, company: e.target.value})} />
+                      <label className="input-label" htmlFor="vault-company">Company</label>
+                      <input id="vault-company" type="text" className="input-field" placeholder="e.g. Tech Corp" value={newExp.company} onChange={(e) => setNewExp({...newExp, company: e.target.value})} />
                     </div>
                     <div className="input-group">
-                      <label className="input-label">Start Date</label>
-                      <input type="text" className="input-field" placeholder="e.g. Jan 2020" value={newExp.startDate} onChange={(e) => setNewExp({...newExp, startDate: e.target.value})} />
+                      <label className="input-label" htmlFor="vault-start-date">Start Date</label>
+                      <input id="vault-start-date" type="text" className="input-field" placeholder="e.g. Jan 2020" value={newExp.startDate} onChange={(e) => setNewExp({...newExp, startDate: e.target.value})} />
                     </div>
                     <div className="input-group">
-                      <label className="input-label">End Date</label>
-                      <input type="text" className="input-field" placeholder="e.g. Present" value={newExp.endDate} onChange={(e) => setNewExp({...newExp, endDate: e.target.value})} />
+                      <label className="input-label" htmlFor="vault-end-date">End Date</label>
+                      <input id="vault-end-date" type="text" className="input-field" placeholder="e.g. Present" value={newExp.endDate} onChange={(e) => setNewExp({...newExp, endDate: e.target.value})} />
                     </div>
                   </div>
                   <div className="input-group" style={{ marginTop: '16px' }}>
-                    <label className="input-label">Description / Bullet Points</label>
-                    <textarea className="input-field" rows={4} placeholder="Describe your achievements..." value={newExp.description} onChange={(e) => setNewExp({...newExp, description: e.target.value})} />
+                    <label className="input-label" htmlFor="vault-description-bullet-points">Description / Bullet Points</label>
+                    <textarea id="vault-description-bullet-points" className="input-field" rows={4} placeholder="Describe your achievements..." value={newExp.description} onChange={(e) => setNewExp({...newExp, description: e.target.value})} />
                   </div>
                   <div className={styles.formActions}>
                     <button className="btn-secondary" onClick={() => setIsAddingExp(false)}>Cancel</button>
@@ -182,16 +182,16 @@ export default function VaultPage() {
                 <div className={styles.inlineForm}>
                   <div className={styles.formGrid}>
                     <div className="input-group">
-                      <label className="input-label">Degree</label>
-                      <input type="text" className="input-field" placeholder="e.g. B.S. Computer Science" value={newEdu.degree} onChange={(e) => setNewEdu({...newEdu, degree: e.target.value})} />
+                      <label className="input-label" htmlFor="vault-degree">Degree</label>
+                      <input id="vault-degree" type="text" className="input-field" placeholder="e.g. B.S. Computer Science" value={newEdu.degree} onChange={(e) => setNewEdu({...newEdu, degree: e.target.value})} />
                     </div>
                     <div className="input-group">
-                      <label className="input-label">Institution</label>
-                      <input type="text" className="input-field" placeholder="e.g. University of Excellence" value={newEdu.institution} onChange={(e) => setNewEdu({...newEdu, institution: e.target.value})} />
+                      <label className="input-label" htmlFor="vault-institution">Institution</label>
+                      <input id="vault-institution" type="text" className="input-field" placeholder="e.g. University of Excellence" value={newEdu.institution} onChange={(e) => setNewEdu({...newEdu, institution: e.target.value})} />
                     </div>
                     <div className="input-group">
-                      <label className="input-label">Graduation Year</label>
-                      <input type="text" className="input-field" placeholder="e.g. 2024" value={newEdu.year} onChange={(e) => setNewEdu({...newEdu, year: e.target.value})} />
+                      <label className="input-label" htmlFor="vault-graduation-year">Graduation Year</label>
+                      <input id="vault-graduation-year" type="text" className="input-field" placeholder="e.g. 2024" value={newEdu.year} onChange={(e) => setNewEdu({...newEdu, year: e.target.value})} />
                     </div>
                   </div>
                   <div className={styles.formActions}>
@@ -236,6 +236,7 @@ export default function VaultPage() {
                   onKeyDown={addSkill} 
                   className="input-field" 
                   placeholder="e.g. React, Project Management, Python" 
+                  aria-label="Add a skill"
                 />
               </div>
 
@@ -243,7 +244,7 @@ export default function VaultPage() {
                 {data.skills.map((skill) => (
                   <div key={skill} className={styles.skillTag}>
                     {skill}
-                    <button className={styles.removeSkill} onClick={() => removeSkill(skill)}>
+                    <button className={styles.removeSkill} aria-label={`Remove ${skill}`} onClick={() => removeSkill(skill)}>
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                     </button>
                   </div>

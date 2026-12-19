@@ -147,6 +147,11 @@
   margin-top: 6px;
 }
 
+.noticeLink {
+  display: inline-block;
+  padding: 12px 0;
+}
+
 .noticeLink,
 .noticeSmall a {
   color: var(--accent-color);

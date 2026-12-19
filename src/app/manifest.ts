@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'NovaCV',
     short_name: 'NovaCV',
-    description: 'Build beautiful, ATS-friendly resumes and cover letters.',
+    description: 'Turn your work history into a clean CV and cover letters.',
     start_url: '/',
     display: 'standalone',
     background_color: '#efe8da',
